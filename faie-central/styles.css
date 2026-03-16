@@ -1,0 +1,265 @@
+/* styles.css - FAIE Hub: "Glass Schedule" Edition */
+:root {
+    /* Brand Colors (Sourced from Official Logos) */
+    --ieee-blue: #00B5E2;      /* Brightened for dark mode vibrancy */
+    --ewb-green: #4ade80;      /* Emerald pulse */
+    --iem-slate: #94a3b8;      
+    --engsoc-amber: #fbbf24;   
+    --cybertron-purple: #c084fc;
+    
+    /* Background & Overlays */
+    --bg-deep: #0f172a;        /* Navy Slate */
+    --glass-fill: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-white: #f8fafc;
+    --text-dim: #94a3b8;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-white);
+    font-family: 'Inter', -apple-system, sans-serif;
+    line-height: 1.6;
+    padding-top: 100px;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Technical Pattern Background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+    z-index: -1;
+}
+
+/* Radial Glows for "Interesting" Vibe */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: 
+        radial-gradient(at 100% 0%, rgba(0, 181, 226, 0.1) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(192, 132, 252, 0.1) 0px, transparent 50%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.container {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* --- Navigation --- */
+.navbar {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 80px;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    z-index: 1000;
+}
+
+.nav-brand { font-weight: 900; font-size: 1.5rem; letter-spacing: -1px; }
+.nav-brand span { color: var(--ieee-blue); }
+
+.btn-add {
+    background: var(--ieee-blue);
+    color: var(--bg-deep);
+    border: none;
+    padding: 10px 24px;
+    border-radius: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 20px rgba(0, 181, 226, 0.2);
+}
+.btn-add:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(0, 181, 226, 0.4); }
+
+/* --- Hub Header --- */
+.hub-header {
+    margin-bottom: 40px;
+}
+.hub-header h1 { font-size: 3rem; font-weight: 900; letter-spacing: -2px; line-height: 1; }
+.hub-header p { color: var(--ieee-blue); font-weight: 800; letter-spacing: 2px; font-size: 0.75rem; text-transform: uppercase; margin-bottom: 5px; }
+
+/* --- Filter Bar --- */
+.filter-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+.filter-btn {
+    padding: 8px 20px;
+    border-radius: 100px;
+    background: var(--glass-fill);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    color: var(--text-dim);
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+.filter-btn.active {
+    background: var(--ieee-blue);
+    color: var(--bg-deep);
+    border-color: var(--ieee-blue);
+    box-shadow: 0 0 15px rgba(0, 181, 226, 0.3);
+}
+
+/* --- Event Card (Frosted Glass) --- */
+.event-card {
+    background: var(--glass-fill);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 30px;
+    align-items: center;
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.event-card:hover { 
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-5px);
+}
+
+.date-part {
+    text-align: center;
+    border-right: 1px solid var(--glass-border);
+}
+.date-part .day { font-size: 2.2rem; font-weight: 900; line-height: 1; display: block; }
+.date-part .month { font-size: 0.75rem; font-weight: 800; color: var(--text-dim); text-transform: uppercase; }
+
+.event-content .club-tag {
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: block;
+}
+.event-content h3 { font-size: 1.3rem; font-weight: 800; line-height: 1.2; margin-bottom: 6px; }
+.event-content .meta { font-size: 0.85rem; font-weight: 600; color: var(--text-dim); }
+
+.action-row { display: flex; gap: 10px; }
+.btn-icon {
+    width: 44px; height: 44px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    color: var(--text-white);
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+}
+.btn-icon:hover { 
+    background: var(--text-white); 
+    color: var(--bg-deep);
+    transform: rotate(5deg);
+}
+.btn-delete:hover { background: #ef4444; color: white; border-color: #ef4444; }
+
+/* Club Accent Borders & Colors */
+.event-card[data-club="IEEE"] { border-left: 5px solid var(--ieee-blue); }
+.event-card[data-club="EWB"] { border-left: 5px solid var(--ewb-green); }
+.event-card[data-club="IEM"] { border-left: 5px solid var(--iem-slate); }
+.event-card[data-club="ENGSOC"] { border-left: 5px solid var(--engsoc-amber); }
+.event-card[data-club="CYBERTRON"] { border-left: 5px solid var(--cybertron-purple); }
+
+.event-card[data-club="IEEE"] .club-tag { color: var(--ieee-blue); }
+.event-card[data-club="EWB"] .club-tag { color: var(--ewb-green); }
+.event-card[data-club="IEM"] .club-tag { color: var(--iem-slate); }
+.event-card[data-club="ENGSOC"] .club-tag { color: var(--engsoc-amber); }
+.event-card[data-club="CYBERTRON"] .club-tag { color: var(--cybertron-purple); }
+
+/* Modals */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    display: none; align-items: center; justify-content: center;
+    z-index: 2000;
+}
+.modal-content {
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(25px);
+    width: 90%; max-width: 460px;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+    color: white;
+}
+.form-input {
+    width: 100%; padding: 14px;
+    margin-bottom: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    color: white;
+    font-family: inherit; font-weight: 600;
+    appearance: none; /* For cleaner select look */
+}
+
+select.form-input {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='white' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 20px;
+    padding-right: 40px;
+    cursor: pointer;
+}
+
+select.form-input option {
+    background-color: var(--bg-deep);
+    color: white;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+.btn-primary-form {
+    width: 100%; padding: 16px;
+    background: var(--ieee-blue);
+    color: var(--bg-deep);
+    border: none;
+    border-radius: 10px;
+    font-weight: 800; cursor: pointer;
+    transition: 0.3s;
+}
+.btn-primary-form:hover { box-shadow: 0 0 20px rgba(0, 181, 226, 0.4); }
+
+#share-text {
+    width: 100%; height: 160px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    color: var(--text-white);
+    padding: 15px;
+    font-family: inherit;
+    font-weight: 600;
+    margin-bottom: 20px;
+}

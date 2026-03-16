@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAIE Hub | Faculty of Artificial Intelligence & Engineering</title>
+    <!-- External Assets -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS INLINE - FAIE Hub: "Glass Master" Edition */
+        :root {
+            --ieee-blue: #00B5E2;
+            --ewb-green: #4ade80;
+            --iem-slate: #94a3b8;
+            --engsoc-amber: #fbbf24;
+            --cybertron-purple: #c084fc;
+            --bg-deep: #0f172a;
+            --glass-fill: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-white: #f8fafc;
+            --text-dim: #94a3b8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-white);
+            font-family: 'Inter', -apple-system, sans-serif;
+            line-height: 1.6;
+            padding-top: 100px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Technical Grid Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -1;
+        }
+
+        .container { max-width: 850px; margin: 0 auto; padding: 0 24px; }
+
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 80px;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            z-index: 1000;
+        }
+
+        .nav-brand { font-weight: 900; font-size: 1.5rem; letter-spacing: -1px; }
+        .nav-brand span { color: var(--ieee-blue); }
+
+        .btn-add {
+            background: var(--ieee-blue);
+            color: var(--bg-deep);
+            border: none;
+            padding: 10px 24px;
+            border-radius: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .hub-header { margin-bottom: 40px; }
+        .hub-header p { color: var(--ieee-blue); font-weight: 800; letter-spacing: 2px; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 5px; }
+        .hub-header h1 { font-size: 2.8rem; font-weight: 900; letter-spacing: -2px; line-height: 1.1; }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            align-items: center;
+        }
+        .filter-btn {
+            padding: 8px 18px;
+            border-radius: 100px;
+            background: var(--glass-fill);
+            border: 1px solid var(--glass-border);
+            color: var(--text-dim);
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .filter-btn.active { background: var(--ieee-blue); color: var(--bg-deep); border-color: var(--ieee-blue); }
+
+        /* Event Stack Table/Cards */
+        #event-stack { display: flex; flex-direction: column; gap: 12px; }
+
+        .event-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 70px 1fr auto;
+            gap: 20px;
+            align-items: center;
+            transition: 0.3s;
+        }
+        .event-card:hover { background: rgba(255, 255, 255, 0.05); transform: translateX(5px); }
+
+        .date-part { text-align: center; border-right: 1px solid var(--glass-border); padding-right: 15px; }
+        .date-part .day { font-size: 1.8rem; font-weight: 900; line-height: 1; display: block; }
+        .date-part .month { font-size: 0.7rem; font-weight: 800; color: var(--text-dim); text-transform: uppercase; }
+
+        .event-content .club-tag { font-size: 0.65rem; font-weight: 900; letter-spacing: 1px; margin-bottom: 2px; display: block; }
+        .event-content h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; }
+        .event-content .meta { font-size: 0.8rem; color: var(--text-dim); }
+
+        .action-row { display: flex; gap: 8px; }
+        .btn-icon {
+            width: 40px; height: 40px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-icon:hover { background: white; color: var(--bg-deep); }
+        .btn-delete:hover { background: #ef4444 !important; color: white !important; }
+
+        /* Form & Modals */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); backdrop-filter: blur(10px);
+            display: none; align-items: center; justify-content: center; z-index: 2000;
+        }
+        .modal-content {
+            background: #1e293b; border: 1px solid var(--glass-border);
+            width: 90%; max-width: 480px; padding: 40px; border-radius: 20px;
+        }
+        .form-input {
+            width: 100%; padding: 12px; margin-bottom: 15px;
+            background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border);
+            border-radius: 10px; color: white; font-family: inherit; font-weight: 600;
+        }
+        .btn-primary-form {
+            width: 100%; padding: 15px; background: var(--ieee-blue);
+            color: var(--bg-deep); border: none; border-radius: 10px; font-weight: 800; cursor: pointer;
+        }
+
+        /* Club Specifics */
+        .event-card[data-club="IEEE"] { border-left: 4px solid var(--ieee-blue); }
+        .event-card[data-club="EWB"] { border-left: 4px solid var(--ewb-green); }
+        .event-card[data-club="IEM"] { border-left: 4px solid var(--iem-slate); }
+        .event-card[data-club="ENGSOC"] { border-left: 4px solid var(--engsoc-amber); }
+        .event-card[data-club="CYBERTRON"] { border-left: 4px solid var(--cybertron-purple); }
+
+        .event-card[data-club="IEEE"] .club-tag { color: var(--ieee-blue); }
+        .event-card[data-club="EWB"] .club-tag { color: var(--ewb-green); }
+        .event-card[data-club="IEM"] .club-tag { color: var(--iem-slate); }
+        .event-card[data-club="ENGSOC"] .club-tag { color: var(--engsoc-amber); }
+        .event-card[data-club="CYBERTRON"] .club-tag { color: var(--cybertron-purple); }
+
+        textarea#share-text {
+            width: 100%; height: 150px; background: rgba(0,0,0,0.3);
+            border: 1px solid var(--glass-border); border-radius: 12px;
+            color: white; padding: 15px; font-family: inherit; font-size: 0.9rem; margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand"><i class="fas fa-microchip"></i> <span>FAIE</span> HUB</div>
+        <button class="btn-add" id="open-add"><i class="fas fa-plus"></i> NEW EVENT</button>
+    </nav>
+
+    <main class="container">
+        <header class="hub-header">
+            <p>FACULTY OF ARTIFICIAL INTELLIGENCE & ENGINEERING</p>
+            <h1>Centralized <br>Scheduler</h1>
+        </header>
+
+        <div class="filter-bar" id="filter-container">
+            <button class="filter-btn active" data-club="ALL">ALL</button>
+            <button class="filter-btn" data-club="IEEE">IEEE</button>
+            <button class="filter-btn" data-club="EWB">EWB</button>
+            <button class="filter-btn" data-club="IEM">IEM</button>
+            <button class="filter-btn" data-club="ENGSOC">ENGSOC</button>
+            <button class="filter-btn" data-club="CYBERTRON">CYBERTRON</button>
+            <button id="master-reset" style="background:none; border:none; color:#ef4444; cursor:pointer; margin-left:auto;"><i class="fas fa-redo-alt"></i></button>
+        </div>
+
+        <div id="event-stack">
+            <!-- Event nodes will appear here -->
+        </div>
+    </main>
+
+    <!-- Modal: Add/Edit -->
+    <div class="modal-overlay" id="modal-add">
+        <div class="modal-content">
+            <h2 id="modal-title" style="margin-bottom:20px; font-weight:900;">NEW HUB NODE</h2>
+            <form id="form-add">
+                <select id="in-club" class="form-input">
+                    <option value="IEEE">IEEE</option>
+                    <option value="EWB">EWB</option>
+                    <option value="IEM">IEM</option>
+                    <option value="ENGSOC">ENGSOC</option>
+                    <option value="CYBERTRON">CYBERTRON</option>
+                </select>
+                <input type="text" id="in-title" class="form-input" placeholder="Event Title" required>
+                
+                <div style="margin-bottom:15px; font-weight:700;">
+                    <label style="cursor:pointer; font-size:0.8rem; color:var(--text-dim);"><input type="checkbox" id="in-allday"> ALL DAY EVENT</label>
+                </div>
+
+                <div style="display:flex; gap:10px; margin-bottom:10px;">
+                    <div style="flex:1;">
+                        <label style="font-size:0.6rem; color:var(--text-dim); display:block; margin-bottom:4px;">START DATE</label>
+                        <input type="date" id="in-date" class="form-input" required>
+                    </div>
+                    <div style="flex:1;" id="time-start-box">
+                        <label style="font-size:0.6rem; color:var(--text-dim); display:block; margin-bottom:4px;">START TIME</label>
+                        <input type="time" id="in-time" class="form-input">
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:10px;">
+                    <div style="flex:1;">
+                        <label style="font-size:0.6rem; color:var(--text-dim); display:block; margin-bottom:4px;">END DATE</label>
+                        <input type="date" id="in-enddate" class="form-input">
+                    </div>
+                    <div style="flex:1;" id="time-end-box">
+                        <label style="font-size:0.6rem; color:var(--text-dim); display:block; margin-bottom:4px;">END TIME</label>
+                        <input type="time" id="in-endtime" class="form-input">
+                    </div>
+                </div>
+
+                <input type="text" id="in-venue" class="form-input" placeholder="Venue Location" required>
+                
+                <button type="submit" id="submit-btn" class="btn-primary-form">SYNC TO HUB</button>
+                <button type="button" id="close-add" style="background:none; border:none; color:var(--text-dim); width:100%; margin-top:10px; cursor:pointer;">CANCEL</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Broadcast -->
+    <div class="modal-overlay" id="modal-share">
+        <div class="modal-content">
+            <h2 style="margin-bottom:15px; font-weight:900;">HUB BROADCAST</h2>
+            <textarea id="share-text" readonly></textarea>
+            <button id="do-whatsapp" style="width:100%; padding:15px; background:#25D366; color:white; border:none; border-radius:12px; font-weight:800; cursor:pointer; margin-bottom:10px;">WHATSAPP DIRECT <i class="fab fa-whatsapp"></i></button>
+            <button id="close-share" style="background:none; border:none; color:var(--text-dim); width:100%; cursor:pointer;">BACK TO HUB</button>
+        </div>
+    </div>
+
+    <!-- SCRIPT INLINE -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const STORAGE_KEY = 'faie_hub_v1';
+            
+            // Initialization
+            let events = [];
+            try {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                events = stored ? JSON.parse(stored) : [];
+            } catch (e) {
+                console.error("Storage error:", e);
+                events = [];
+            }
+
+            // Default fallback if really empty
+            if (events.length === 0) {
+                events = [
+                    { id: Date.now(), Club: "IEEE", Title: "Arduino Masterclass", Date: "2026-10-20", Time: "14:00", EndDate: "2026-10-20", EndTime: "17:00", AllDay: false, Venue: "Robotics Lab" },
+                    { id: Date.now()+1, Club: "ENGSOC", Title: "Faculty BBQ Night", Date: "2026-10-25", Time: "20:00", EndDate: "2026-10-25", EndTime: "22:00", AllDay: false, Venue: "Student Square" }
+                ];
+            }
+
+            let currentFilter = 'ALL';
+            let editingId = null;
+
+            // DOM Elements
+            const stack = document.getElementById('event-stack');
+            const modalAdd = document.getElementById('modal-add');
+            const modalShare = document.getElementById('modal-share');
+            const addForm = document.getElementById('form-add');
+            const shareArea = document.getElementById('share-text');
+            const alldayCheck = document.getElementById('in-allday');
+            const timeStartBox = document.getElementById('time-start-box');
+            const timeEndBox = document.getElementById('time-end-box');
+
+            function save() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(events));
+                } catch(e) { console.error("Save failed:", e); }
+            }
+
+            function render() {
+                console.log("Rendering...");
+                stack.innerHTML = '';
+                const filtered = currentFilter === 'ALL' ? events : events.filter(e => e.Club === currentFilter);
+                
+                if (filtered.length === 0) {
+                    stack.innerHTML = `<div style="text-align:center; padding:50px; border:1px dashed var(--glass-border); color:var(--text-dim); border-radius:16px;">NO EVENTS IN HUB</div>`;
+                    return;
+                }
+
+                const sorted = filtered.sort((a,b) => new Date(a.Date) - new Date(b.Date));
+                const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+
+                sorted.forEach(e => {
+                    const d = new Date(e.Date);
+                    const isMulti = e.EndDate && e.EndDate !== e.Date;
+                    const dateDesc = isMulti ? `${d.getDate()} ${months[d.getMonth()]} - ${new Date(e.EndDate).getDate()} ${months[new Date(e.EndDate).getMonth()]}` : `${d.getDate()} ${months[d.getMonth()]}`;
+                    
+                    const card = document.createElement('div');
+                    card.className = 'event-card';
+                    card.setAttribute('data-club', e.Club);
+                    card.innerHTML = `
+                        <div class="date-part">
+                            <span class="day">${d.getDate()}</span>
+                            <span class="month">${months[d.getMonth()]}</span>
+                        </div>
+                        <div class="event-content">
+                            <span class="club-tag">${e.Club}</span>
+                            <h3>${e.Title}</h3>
+                            <p class="meta">${e.Venue} • ${e.AllDay ? 'All Day' : (e.Time + (e.EndTime ? ' - ' + e.EndTime : ''))}</p>
+                        </div>
+                        <div class="action-row">
+                            <button class="btn-icon btn-broadcast" title="Broadcast"><i class="fas fa-bullhorn"></i></button>
+                            <button class="btn-icon btn-edit" title="Edit"><i class="fas fa-edit"></i></button>
+                            <button class="btn-icon btn-delete btn-delete" title="Delete"><i class="fas fa-trash-alt"></i></button>
+                        </div>
+                    `;
+
+                    // Actions
+                    card.querySelector('.btn-delete').onclick = () => {
+                        if(confirm("Delete event?")) { events = events.filter(it => it.id !== e.id); save(); render(); }
+                    };
+
+                    card.querySelector('.btn-edit').onclick = () => {
+                        editingId = e.id;
+                        document.getElementById('modal-title').textContent = "EDIT HUB NODE";
+                        document.getElementById('submit-btn').textContent = "UPDATE NODE";
+                        
+                        document.getElementById('in-club').value = e.Club;
+                        document.getElementById('in-title').value = e.Title;
+                        document.getElementById('in-date').value = e.Date;
+                        document.getElementById('in-time').value = e.Time || '';
+                        document.getElementById('in-enddate').value = e.EndDate || e.Date;
+                        document.getElementById('in-endtime').value = e.EndTime || '';
+                        document.getElementById('in-allday').checked = e.AllDay;
+                        document.getElementById('in-venue').value = e.Venue;
+                        
+                        updateTimeVisibility();
+                        modalAdd.style.display = 'flex';
+                    };
+
+                    card.querySelector('.btn-broadcast').onclick = () => {
+                        const tEnc = encodeURIComponent(`[FIST HUB] ${e.Title}`);
+                        const vEnc = encodeURIComponent(e.Venue);
+                        const sD = e.Date.replace(/-/g, '');
+                        const eD = (e.EndDate || e.Date).replace(/-/g, '');
+                        const sT = e.AllDay ? '000000' : (e.Time || '00:00').replace(/:/g, '') + '00';
+                        const eT = e.AllDay ? '235959' : (e.EndTime ? e.EndTime.replace(/:/g, '') + '00' : '010000');
+
+                        const gLink = `https://www.google.com/calendar/render?action=TEMPLATE&text=${tEnc}&dates=${sD}T${sT}Z/${eD}T${eT}Z&details=${vEnc}&location=${vEnc}`;
+                        const oLink = `https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject=${tEnc}&startdt=${e.Date}${e.AllDay ? '' : 'T' + (e.Time || '00:00') + ':00' }Z&enddt=${e.EndDate || e.Date}${e.AllDay ? '' : 'T' + (e.EndTime || e.Time || '00:00') + ':00'}Z&body=${vEnc}&location=${vEnc}`;
+
+                        const msg = `🚀 *FAIE HUB ALERT: ${e.Club}*\n\n🔥 *${e.Title}*\n📅 Date: ${isMulti ? e.Date + ' to ' + e.EndDate : e.Date}\n⏰ Time: ${e.AllDay ? 'All Day' : e.Time}\n📍 Venue: ${e.Venue}\n\n🔗 *Sync to Google:* ${gLink}\n\n📅 *Sync to Outlook:* ${oLink}\n\nSynced via Faculty of Artificial Intelligence and Engineering.`;
+                        
+                        shareArea.value = msg;
+                        modalShare.style.display = 'flex';
+                        document.getElementById('do-whatsapp').onclick = () => window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+                    };
+
+                    stack.appendChild(card);
+                });
+            }
+
+            // Controls
+            document.getElementById('open-add').onclick = () => {
+                editingId = null;
+                document.getElementById('modal-title').textContent = "NEW HUB NODE";
+                document.getElementById('submit-btn').textContent = "SYNC TO HUB";
+                addForm.reset();
+                updateTimeVisibility();
+                modalAdd.style.display = 'flex';
+            };
+            document.getElementById('close-add').onclick = () => modalAdd.style.display = 'none';
+            document.getElementById('close-share').onclick = () => modalShare.style.display = 'none';
+
+            function updateTimeVisibility() {
+                const hidden = alldayCheck.checked;
+                timeStartBox.style.display = hidden ? 'none' : 'block';
+                timeEndBox.style.display = hidden ? 'none' : 'block';
+            }
+            alldayCheck.onchange = updateTimeVisibility;
+
+            addForm.onsubmit = (ev) => {
+                ev.preventDefault();
+                const isAllDay = alldayCheck.checked;
+                const data = {
+                    id: editingId || Date.now(),
+                    Club: document.getElementById('in-club').value,
+                    Title: document.getElementById('in-title').value,
+                    Date: document.getElementById('in-date').value,
+                    Time: isAllDay ? "" : document.getElementById('in-time').value,
+                    EndDate: document.getElementById('in-enddate').value || document.getElementById('in-date').value,
+                    EndTime: isAllDay ? "" : document.getElementById('in-endtime').value,
+                    AllDay: isAllDay,
+                    Venue: document.getElementById('in-venue').value
+                };
+
+                if (editingId) {
+                    const idx = events.findIndex(it => it.id === editingId);
+                    if(idx !== -1) events[idx] = data;
+                } else {
+                    events.push(data);
+                }
+
+                save();
+                modalAdd.style.display = 'none';
+                currentFilter = 'ALL';
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-club') === 'ALL'));
+                render();
+            };
+
+            // Filters
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.onclick = () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.getAttribute('data-club');
+                    render();
+                };
+            });
+
+            document.getElementById('master-reset').onclick = () => {
+                if(confirm("Reset all data?")) { localStorage.removeItem(STORAGE_KEY); location.reload(); }
+            };
+
+            render();
+        });
+    </script>
+</body>
+</html>
